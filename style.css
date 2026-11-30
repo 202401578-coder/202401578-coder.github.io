@@ -300,7 +300,7 @@ code { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; fon
 
 /* ---------- 타임라인 ---------- */
 .gantt { --lw: 250px; --pad: 26px; position: relative; padding: var(--pad) var(--pad) 14px; }
-.g-scale, .g-row { display: grid; grid-template-columns: var(--lw) repeat(11, minmax(0, 1fr)); align-items: center; }
+.g-scale, .g-row { display: grid; grid-template-columns: var(--lw) repeat(12, minmax(0, 1fr)); align-items: center; }
 .g-scale { padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--faint); font-size: 12.5px; font-weight: 700; }
 .g-scale span:first-child { grid-column: 2; }
 .g-row { padding: 10px 0; border-bottom: 1px dashed var(--border); }
@@ -334,7 +334,7 @@ code { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; fon
 .c-plan:hover { color: var(--text); }
 .g-now {
   position: absolute; z-index: 2; top: var(--pad); bottom: 14px; width: 0; pointer-events: none;
-  left: calc(var(--pad) + var(--lw) + (100% - 2 * var(--pad) - var(--lw)) * (var(--m) - 1) / 11);
+  left: calc(var(--pad) + var(--lw) + (100% - 2 * var(--pad) - var(--lw)) * (var(--m) - 1) / 12);
   border-left: 2px dashed var(--a3);
 }
 .g-now span { position: absolute; top: -26px; left: -18px; white-space: nowrap; padding: 1px 7px; border-radius: 6px; background: var(--a3); color: #fff; font-size: 11px; font-weight: 800; }
@@ -565,7 +565,7 @@ code { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; fon
   .tab { flex: 1; padding: 8px 10px; font-size: 13.5px; }
 
   .gantt { --lw: 0px; --pad: 14px; }
-  .g-scale, .g-row { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+  .g-scale, .g-row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .g-scale { font-size: 10.5px; letter-spacing: -0.05em; }
   .g-scale span:first-child { grid-column: 1; }
   .g-row { row-gap: 6px; }

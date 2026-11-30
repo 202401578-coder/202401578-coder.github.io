@@ -9,6 +9,10 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
 document.addEventListener("DOMContentLoaded", () => {
   initDates();
+  setInterval(initDates, 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) initDates();
+  });
   initTheme();
   initNav();
   initScrollEffects();
@@ -51,7 +55,7 @@ function initDates() {
   const today = new Date();
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 23, 59, 59); };
 
-  $$(".tag[data-start][data-end]").forEach((tag) => {
+  $$(".tag[data-start][data-end], [data-date-description][data-start][data-end]").forEach((tag) => {
     const start = parse(tag.dataset.start);
     start.setHours(0, 0, 0);
     const end = parse(tag.dataset.end);
@@ -59,20 +63,27 @@ function initDates() {
     if (today < start) { label = "예정"; cls = "t-plan"; }
     else if (today <= end) { label = "진행 중"; cls = "t-progress"; }
     else { label = "완료"; cls = "t-done"; }
-    tag.classList.remove("t-plan", "t-progress", "t-done");
-    tag.classList.add(cls);
-    tag.textContent = label;
+    if (tag.hasAttribute("data-date-description")) {
+      const period = `${tag.dataset.start.slice(0, 7).replace("-", ".")} – ${tag.dataset.end.slice(0, 7).replace("-", ".")}`;
+      const description = cls === "t-plan" ? "예정된" : cls === "t-done" ? "완료된" : "진행 중인";
+      tag.textContent = `${period} ${description} 과제입니다.`;
+    } else {
+      tag.classList.remove("t-plan", "t-progress", "t-done");
+      tag.classList.add(cls);
+      tag.textContent = label;
+    }
   });
 
-  // 타임라인은 2026년 1월(1열)부터 11월(11열)까지
+  // 타임라인은 2026년 1월(1열)부터 12월(12열)까지
   const gantt = $(".gantt");
   if (!gantt) return;
-  const LAST_MONTH = 11;
+  const LAST_MONTH = 12;
   const inYear = today.getFullYear() === 2026;
   const month = today.getMonth() + 1;
   const daysInMonth = new Date(today.getFullYear(), month, 0).getDate();
   const now = $(".g-now", gantt);
-  if (inYear && month <= LAST_MONTH) {
+  if (now && inYear && month <= LAST_MONTH) {
+    now.hidden = false;
     now.style.setProperty("--m", (month + (today.getDate() - 1) / daysInMonth).toFixed(2));
   } else if (now) {
     now.hidden = true;

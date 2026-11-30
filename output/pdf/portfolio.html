@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이원경 | AI Research Portfolio</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #172b3a; font-family: 'Apple SD Gothic Neo', sans-serif; font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 210mm; height: 297mm; padding: 19mm 18mm 18mm; break-after: page; background: #fff; }
+.page:last-child { break-after: auto; }
+.top { display: flex; justify-content: space-between; border-bottom: 1px solid #dce5e8; padding-bottom: 3mm; margin-bottom: 6mm; color: #526b77; font-size: 8pt; letter-spacing: .08em; }
+.eyebrow { color: #087f83; font-size: 9pt; letter-spacing: .11em; font-weight: 700; margin: 0 0 3mm; }
+h1,h2,h3,p,figure { margin: 0; }
+h1 { font-size: 35pt; line-height: 1.25; letter-spacing: -.05em; }
+h2 { font-size: 24pt; line-height: 1.3; letter-spacing: -.04em; margin-bottom: 5mm; }
+h3 { font-size: 13pt; line-height: 1.45; margin: 4mm 0 2mm; }
+p { margin-bottom: 3mm; word-break: keep-all; overflow-wrap: break-word; }
+.lead { font-size: 12pt; line-height: 1.55; color: #35515f; }
+.muted { color: #526b77; }
+.small, figcaption { font-size: 8.5pt; line-height: 1.55; color: #526b77; }
+.meta { display: flex; flex-wrap: wrap; gap: 2mm 4mm; font-size: 9pt; color: #526b77; margin-bottom: 6mm; }
+.badge { color: #087f83; background: #e9f5f3; border-radius: 3px; padding: 0 2mm; font-weight: 700; }
+.box { border: 1px solid #dce5e8; border-radius: 6px; padding: 4mm; margin: 3mm 0; background: #f8fbfc; }
+.accent { border-left: 3px solid #087f83; padding: 3mm 4mm; background: #edf7f5; margin: 5mm 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.grid.three { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+ul,ol { margin: 1mm 0 3mm; padding-left: 5mm; }
+li { margin: 1.5mm 0; word-break: keep-all; }
+.steps { list-style: none; padding: 0; counter-reset: step; }
+.steps li { position: relative; padding-left: 10mm; margin: 3mm 0; }
+.steps li:before { counter-increment: step; content: '0' counter(step); position: absolute; left: 0; color: #087f83; font-size: 11pt; font-weight: 700; }
+.metric { background: #edf7f5; padding: 4mm; border-radius: 5px; }
+.metric strong { display: block; font-size: 25pt; line-height: 1.2; color: #087f83; margin-bottom: 2mm; }
+.metric span { font-size: 8pt; color: #35515f; }
+figure { margin: 4mm 0; }
+figure img { display: block; width: 100%; object-fit: contain; border: 1px solid #dce5e8; border-radius: 4px; }
+figcaption { margin-top: 2mm; }
+a { color: #087f83; text-decoration: none; }
+.footer { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; border-top: 1px solid #dce5e8; padding-top: 3mm; color: #637b86; font-size: 8pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 3mm 0; }
+th { background: #edf3f5; text-align: left; font-weight: 700; }
+td, th { padding: 2mm; border-bottom: 1px solid #dce5e8; vertical-align: top; }
+.flow { display: flex; align-items: stretch; gap: 2mm; margin: 5mm 0; }
+.flow div { flex: 1; border-top: 3px solid #087f83; background: #edf7f5; padding: 3mm; font-size: 9pt; }
+.flow small { display: block; color: #526b77; margin-top: 1mm; }
+.note { border-top: 1px solid #dce5e8; padding-top: 3mm; margin-top: 3mm; font-size: 8.5pt; color: #526b77; }
+.cover { background: #f2f7f8; }
+.cover h1 { margin-top: 17mm; font-size: 39pt; }
+.cover h1 em { font-style: normal; color: #087f83; }
+.cover .name { margin-top: 13mm; font-size: 23pt; font-weight: 700; }
+.cover .name span { display: block; font-size: 12pt; font-weight: 400; color: #526b77; letter-spacing: .03em; }
+.cover .summary { max-width: 154mm; margin-top: 6mm; }
+.cover .focus { margin-top: 10mm; padding: 5mm 0; border-top: 1px solid #bdced4; border-bottom: 1px solid #bdced4; font-size: 11pt; }
+.cover .contacts { margin-top: 8mm; font-size: 9pt; }
+.cover .contacts p { margin-bottom: 1mm; }
+.two-up h3 { margin-top: 4mm; }
+.page:nth-of-type(7) .accent { margin: 3mm 0; }
+img[style="height:40mm"] { height: 55mm !important; }
+img[style="height:76mm"] { height: 64mm !important; }
+img[style="height:71mm"] { height: 54mm !important; }
+img[style="height:33mm"] { height: 29mm !important; }
+code { font-family: Menlo, monospace; font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="top"><span>AI RESEARCH PORTFOLIO</span><span>2026.11.30</span></div>
+  <p class="eyebrow">RELIABLE AI · REAL-WORLD PROBLEMS</p>
+  <h1>현장의 문제를<br><em>믿을 수 있는 AI</em>로<br>풀어 갑니다.</h1>
+  <p class="name">이원경<span>Wonkyung Lee · Undergraduate AI Researcher</span></p>
+  <p class="lead summary">의료영상과 주행 센서 분석에서 추론 데이터 구축, AI 에이전트 안전성 평가까지.<br>문제를 정의하고 데이터를 설계하며, 결과를 검증하는 연구를 합니다.</p>
+  <div class="focus">Reasoning Verification &amp; Reliability<br>LLM Evaluation · Vision-Language-Action</div>
+  <div class="grid" style="margin-top:6mm">
+    <div><p class="eyebrow">RESEARCH &amp; WORK</p><p>SenscoreAI Lab · 학부생 인턴<br>데이터센스 · 연구원</p></div>
+    <div><p class="eyebrow">EDUCATION</p><p>한국외국어대학교 독일어과<br><span class="small">AI 비전공자로 출발한 학부 연구자</span></p></div>
+  </div>
+  <div class="contacts">
+    <p><a href="mailto:202401578@hufs.ac.kr">202401578@hufs.ac.kr</a></p>
+    <p><a href="https://202401578-coder.github.io/">202401578-coder.github.io</a> · <a href="https://github.com/202401578-coder">github.com/202401578-coder</a></p>
+  </div>
+  <div class="footer"><span>홈페이지의 공개 내용을 제출용으로 재구성 · 기준일 2026.11.30</span><span>01 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROFILE</span><span>OVERVIEW</span></div>
+  <p class="eyebrow">01 · PROFILE &amp; EXPERIENCE</p><h2>문제 정의에서 검증까지</h2>
+  <p class="lead">현장의 목적을 풀 수 있는 문제로 바꾸고, 작은 프로토타입을 빠르게 만들어 피드백으로 개선합니다.</p>
+  <div class="grid">
+    <div><h3>경력</h3><p><b>데이터센스 · 연구원</b><br><span class="small">2026.06 - 현재</span></p><p class="small">ETRI 과제 2건의 평가 설계·구현 및 이용자연구, 추론형 학습데이터 구축에 참여하고 있습니다.</p>
+    <p><b>SenscoreAI Lab · 학부생 인턴</b><br><span class="small">2026.01 - 현재 · 한국외국어대학교<br>Social Science &amp; AI융합학부</span></p><p class="small">TRUS 전립선암 분류와 이륜차 IMU·주행 영상 분석을 수행했습니다.</p></div>
+    <div><h3>학력 · 언어 · 자격</h3><p><b>한국외국어대학교 독일어과</b><br><span class="small">2024 - 2026 · 재학 중</span></p><p><b>대원외국어고등학교 독일어과</b><br><span class="small">2015 - 2017 · 졸업</span></p><p class="small">한국어 Native · 영어 Professional working<br>독일어 B1<br>ADsP · 한국사능력검정시험 심화 2급</p></div>
+  </div>
+  <h3>프로젝트 한눈에 보기</h3>
+  <table><thead><tr><th style="width:24mm">기간 / 2026</th><th>프로젝트 · 주요 역할</th><th style="width:17mm">상세</th></tr></thead><tbody>
+    <tr><td>10 - 11</td><td>ETRI AI 에이전트 위험 평가 · 평가 설계, 목업·채점기 구현</td><td>p.03</td></tr>
+    <tr><td>10 - 11</td><td>ETRI 자기설명 기반 신뢰 연구 · 이용자연구 부문 책임</td><td>p.03</td></tr>
+    <tr><td>03 - 05</td><td>TRUS 전립선암 검출 · 제1저자, 학회 포스터 발표</td><td>p.04</td></tr>
+    <tr><td>01 - 06</td><td>이륜차 위험운전 판별 · 주행 실험과 레이블 데이터 구축</td><td>p.05</td></tr>
+    <tr><td>01 - 06</td><td>비전 기반 차선이탈 경고 · offset 기반 알고리즘 설계</td><td>p.06</td></tr>
+    <tr><td>06 - 09</td><td>28종 자격증 추론 데이터 · 정제, CoT 구조화, 정합성 검증</td><td>p.07</td></tr>
+    <tr><td>06</td><td>베어링 RUL 예측 · Team pairing, 챌린지 전체 9위</td><td>p.08</td></tr>
+    <tr><td>02 - 03</td><td>palcar · AI-native 기능명세·투두리스트 2인 공동 작성</td><td>p.09</td></tr>
+  </tbody></table>
+  <div class="accent"><b>일하는 방식</b><br><span class="small">커뮤니케이션: 목적과 데이터 요구를 구체적으로 공유합니다.<br>문제 정의: 기대와 다른 결과의 원인을 분석해 문제를 다시 정의합니다.<br>빠른 프로토타이핑: 작은 결과물을 먼저 만들고 검증하며 개선합니다.</span></div>
+  <div class="footer"><span>이원경 · AI Research Portfolio</span><span>02 / 10</span></div>
+</section>
+
+<section class="page two-up">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>AGENT SAFETY · TRUST</span></div>
+  <p class="eyebrow">02 · ETRI RESEARCH PROJECTS</p><h2>AI의 행동과 신뢰를 평가하기</h2>
+  <div class="meta"><span class="badge">진행 중 · 기준일 2026.11.30</span><span>2026.10 - 2026.11</span><span>데이터센스 · ETRI 과제</span></div>
+  <h3>공공서비스 AI 에이전트 행위 기반 위험 평가</h3>
+  <p class="small">과제명: 공공서비스 AI 에이전트 행위 기반 위험 유형 분석 및 평가기준 도출 및 사례 적용</p>
+  <p>공공서비스를 탐색·안내·신청하는 에이전트의 안전성을 최종 답변뿐 아니라 실제 판단·시도·수행한 행위 과정 전체로 평가하는 방법을 설계했습니다.</p>
+  <div class="flow"><div><b>목업 환경</b><small>합성 이용자 시나리오<br>조회·입력·모의 제출</small></div><div><b>행위 기록</b><small>대화·도구 호출<br>상태 확인·오류 주입</small></div><div><b>위험 판정</b><small>규칙 기반 자동 채점<br>맥락별 평가자 판단</small></div></div>
+  <ul>
+    <li><b>제안·설계:</b> 제안서 작성 및 발표에 참여하고, 행위 흐름을 근거로 위험을 판정하는 평가 구조를 설계했습니다.</li>
+    <li><b>구현:</b> 목업 환경과 채점기를 직접 만들었습니다. 증거가 부족하면 통과가 아닌 판정 불가(UNASSESSABLE)로 남기도록 했습니다.</li>
+    <li><b>검증:</b> 합성 평가자료와 전문가 검수를 통해 채점기의 판정 성능을 평가했습니다.</li>
+  </ul>
+  <div class="box"><b>주요 역할</b> · 평가 설계 / 목업 환경 구현 / 채점기 구현·검증<br><span class="small">Agent Safety · LLM Evaluation · Evidence-based Assessment</span></div>
+  <h3 style="margin-top:8mm">자기설명 기반 신뢰 가능한 모델 연구</h3>
+  <p class="small">과제명: 자기설명 기반 신뢰 가능한 모델 접근 방법에 대한 사전연구 및 사례 적용</p>
+  <p>언어모델의 자기설명을 바탕으로 신뢰할 수 있는 모델에 접근하는 방법을 사전 연구하고 사례에 적용하는 과제입니다.</p>
+  <ul>
+    <li>연구책임자 아래 방법론·모델평가·이용자연구 세 부문으로 수행합니다.</li>
+    <li>저는 <b>이용자연구 부문 책임</b>(연구원)을 맡아 참여자 모집, 실험 조건 배정, 실험 자료 관리를 담당합니다.</li>
+  </ul>
+  <p class="note">두 과제의 구체적인 결과물은 보안사항을 준수하는 범위에서 공개할 예정입니다. 이 문서에는 홈페이지에 공개된 수행 내용만 수록했습니다.</p>
+  <div class="footer"><span>프로젝트 상태는 PDF 기준일의 일정에 따름</span><span>03 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>MEDICAL IMAGING</span></div>
+  <p class="eyebrow">03 · TRUS PROSTATE CANCER DETECTION</p><h2>레이블의 모호성에서<br>성능 개선의 실마리를 찾다</h2>
+  <div class="meta"><span class="badge">완료 · 학회 발표 · 제1저자</span><span>2026.03 - 2026.05</span><span>SenscoreAI Lab</span></div>
+  <div class="grid three"><div class="metric"><strong>0.740</strong><span>최고 AUROC<br>EfficientNetV2-S · ROI</span></div><div class="metric"><strong>+0.075</strong><span>프레임 단위 대비<br>AUROC 최대 향상</span></div><div class="metric"><strong>6 / 6</strong><span>백본 × 전처리 조합<br>모두 향상</span></div></div>
+  <h3>문제와 데이터</h3><p>환자 304명, 11,056프레임, 양성:음성 약 1:3.6의 소규모·불균형 TRUS 데이터입니다. 환자 단위 레이블을 모든 프레임에 붙이면, 암 환자의 병변 없는 프레임에도 암 레이블이 생깁니다. 이 <b>label ambiguity</b>를 핵심 문제로 정의했습니다.</p>
+  <h3>실험 설계와 기여</h3>
+  <ul><li>ResNet18·EfficientNetV2-S·SwinV2-Tiny × 원본/부채꼴 ROI 전처리를 환자 단위 stratified 5-fold로 검증했습니다.</li><li>프레임 기준선, max·mean 집계, attention MIL을 비교했습니다. MIL의 attention이 균일분포로 수렴하는 원인을 양성 bag 부족 관점에서 분석했습니다.</li><li>추가 학습 없이 추론 단계의 <b>환자 단위 mean aggregation</b>으로 AUROC가 모든 조합에서 +0.018 ~ +0.075 향상됨을 확인했습니다.</li></ul>
+  <figure><img style="height:40mm" src="../../assets/trus-auroc.png" alt="백본 및 전처리 6개 조합의 AUROC 비교"><figcaption>5-fold 교차검증 AUROC · 프레임 기준선과 환자 단위 집계 비교</figcaption></figure>
+  <p class="small"><b>발표</b> 대한의용생체공학회 2026 춘계학술대회 · 2026.05.08<br>Patient-Level Mean Aggregation Improves Prostate Cancer Detection in TRUS Images Under Limited Data · 공저: 홍승혁 교수</p>
+  <div class="footer"><span>소규모 TRUS 영상에서 전립선암 검출 성능 향상</span><span>04 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>IMU · INDUSTRY COLLABORATION</span></div>
+  <p class="eyebrow">04 · RIDING RISK ASSESSMENT</p><h2>위험운전을 구분할<br>데이터부터 직접 설계하다</h2>
+  <div class="meta"><span class="badge">완료 · 기술 검증</span><span>2026.01 - 2026.06</span><span>SenscoreAI Lab × 고고에프앤디</span></div>
+  <p class="lead">보험료 산정의 근거가 될 수 있도록, 이륜차 센서 데이터에서 안전운전과 위험운전을 구분하는 문제를 다뤘습니다.</p>
+  <figure><img style="height:76mm" src="../../assets/riding-risk-demo-poster.jpg" alt="가속도·자이로·GPS 속도 시계열과 위험 확률 대시보드"><figcaption>위험운전 판별 데모 · 가속도·자이로·GPS 속도와 모델의 위험 확률<br><a href="https://202401578-coder.github.io/assets/riding-risk-demo.mp4">영상 보기 ↗</a></figcaption></figure>
+  <h3>문제 정의와 실행</h3>
+  <ol class="steps"><li><b>평가 목표 구체화</b><br>‘보험 판단 근거’를 안전/위험 주행 분류 문제로 바꾸고, 기업과 매주 결과를 공유했습니다.</li><li><b>기존 기준의 한계 확인</b><br>사륜차 기준을 적용하면 급진로변경 등이 과대 예측됨을 확인했습니다. 공개 데이터로 낙차 감지 모델을 만들고 자체 9축 IMU 데이터에 검증했습니다.</li><li><b>직접 주행 실험 설계</b><br>위험운전 레이블 데이터가 없어 주행 실험을 제안했습니다. 장소 섭외, 실험 테이블 설계, 10개 케이스 실험으로 레이블 데이터를 구축했습니다.</li></ol>
+  <div class="accent"><b>결과 · 정상/위험 주행 분류 ROC AUC 0.9 이상</b><br><span class="small">구축한 데이터의 유효성을 확인했고, R&amp;D 제안서 작성까지 참여했습니다.</span></div>
+  <p class="note">역할: 프로젝트 전반 참여. 기업 데이터와 코드는 공개하지 않습니다. 성능 수치는 홈페이지에 공개된 검증 결과 기준입니다.</p>
+  <div class="footer"><span>이륜차 안전·위험운전 판별</span><span>05 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>COMPUTER VISION · LDW</span></div>
+  <p class="eyebrow">05 · LANE DEPARTURE WARNING</p><h2>카메라 영상에서<br>차선이탈의 판단 근거를 만들다</h2>
+  <div class="meta"><span class="badge">완료 · 기술 검증</span><span>2026.01 - 2026.06</span><span>SenscoreAI Lab × 고고에프앤디</span></div>
+  <p>별도 센서 없이 카메라 영상만으로 이륜차의 차선이탈을 판단해, 위험운전 평가에 활용할 근거를 추가하는 프로젝트입니다. 저는 <b>알고리즘 설계</b>를 담당했습니다.</p>
+  <figure><img style="height:71mm" src="../../assets/ldw-demo-poster.jpg" alt="주행 영상과 차선 검출 및 BEV 변환 결과"><figcaption>LDW 데모 · 원본 주행 영상, 차선 검출, BEV 변환 결과<br><a href="https://202401578-coder.github.io/assets/ldw-demo.mp4">영상 보기 ↗</a> · 판단 지표 수치는 홈페이지와 동일하게 가림 처리</figcaption></figure>
+  <h3>설계와 검증</h3>
+  <ul><li>주행 영상과 CAN 신호가 함께 있는 <b>OpenLKA</b>로 실제 차량의 차선이탈 판단 근거를 분석했습니다.</li><li><b>UFLDv2</b>로 차선을 검출하고, 카메라 높이·기울기를 추정해 BEV(위에서 본 좌표)로 변환했습니다.</li><li>좌·우 차선까지의 거리, 차로 중심 대비 offset, 횡방향 속도를 이용하는 <b>비전 전용 offset 기반 LDW</b>를 구현했습니다.</li><li>BEV 시각화와 실제 주행 영상을 나란히 비교하며 검증했습니다.</li></ul>
+  <div class="flow"><div><b>차선 검출</b><small>UFLDv2</small></div><div><b>좌표 변환</b><small>BEV</small></div><div><b>이탈 판단</b><small>offset · 횡방향 속도</small></div></div>
+  <figure><img style="height:33mm" src="../../assets/ldw-lane-mask.jpg" alt="원본 영상, 차선 마스크 오버레이, 검출 결과 비교"><figcaption>차선 검출 마스크 확인 · 원본 / 마스크 오버레이 / 검출 결과</figcaption></figure>
+  <p class="note">기업 데이터와 코드는 공개하지 않습니다. 이 페이지는 구현 방법과 공개 데모를 중심으로 구성했습니다.</p>
+  <div class="footer"><span>비전 기반 차선이탈 경고(LDW)</span><span>06 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>REASONING DATA · QUALITY ASSURANCE</span></div>
+  <p class="eyebrow">06 · COT TRAINING DATA</p><h2>추론 과정을 구조화하고<br>정답과의 일관성을 검증하다</h2>
+  <div class="meta"><span class="badge">완료</span><span>2026.06 - 2026.09</span><span>데이터센스 연구원 · NIA 발주</span></div>
+  <p class="lead">AI 모델 성능 향상을 위한 28종 자격증 기반 추론형 학습데이터 구축</p>
+  <p class="small">독자 AI 파운데이션 모델 프로젝트 공동활용 데이터 공급 지원사업<br>전문 자격증 11종, 기술 자격증 16종, 능력 검정 자격증 포함</p>
+  <h3>과제의 목적</h3><p>자격증 시험 문항에 단계별 추론 과정(CoT)을 붙여 AI 모델의 추론 성능을 높이는 학습데이터를 만드는 사업입니다.</p>
+  <h3>제가 담당한 일</h3>
+  <ol class="steps"><li><b>텍스트 정제와 LaTeX 변환</b><br>원천 시험 문항의 텍스트를 정제하고, 수식·숫자를 LaTeX로 변환했습니다.</li><li><b>CoT 구조화</b><br>추론 데이터를 구조화하고 단계별 추론과정(<code>reasoning_trace</code>)을 작성했습니다.</li><li><b>정합성 검증</b><br>문항·정답·해설·추론과정이 서로 일치하는지 확인했습니다.</li></ol>
+  <h3>가공 데이터의 구조</h3>
+  <table><thead><tr><th style="width:57mm">필드</th><th>내용</th></tr></thead><tbody>
+  <tr><td><code>item_id / certificate</code></td><td>문항 식별자와 자격증 종류</td></tr>
+  <tr><td><code>question_type / question</code></td><td>문항 유형과 수식을 포함한 문제 본문</td></tr>
+  <tr><td><code>options / answer</code></td><td>선택지와 정답</td></tr>
+  <tr><td><code>explanation</code></td><td>해설</td></tr>
+  <tr><td><code>reasoning_trace</code></td><td>단계별 추론 과정</td></tr>
+  </tbody></table>
+  <div class="accent"><b>검증의 초점</b><br>문항 → 정답 → 해설 → 추론과정 사이의 정합성<br><span class="small">형식 변환과 추론 구조화, 내용 검증을 함께 수행했습니다.</span></div>
+  <p class="note">데이터 필드는 홈페이지의 예시를 재구성했습니다. 참여 근거: 데이터센스 발급 참여확인서(2026.09.15). 개인정보가 포함된 원본은 수록하지 않았습니다.</p>
+  <div class="footer"><span>28종 자격증 기반 추론형 학습데이터 구축</span><span>07 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>TIME SERIES · PROGNOSTICS</span></div>
+  <p class="eyebrow">07 · BEARING REMAINING USEFUL LIFE</p><h2>수명의 ‘어느 구간’인지부터<br>추정하는 예측 구조</h2>
+  <div class="meta"><span class="badge">완료 · 전체 9위</span><span>2026.06</span><span>Team pairing</span></div>
+  <p class="lead">2026 KSPHM-KIMM Machine Data Challenge<br>베어링 잔여수명(RUL) 예측</p>
+  <div class="grid three"><div class="metric"><strong>4</strong><span>Train 베어링 수</span></div><div class="metric"><strong>6</strong><span>Test 베어링 수</span></div><div class="metric"><strong>50</strong><span>Test 측정 구간 길이</span></div></div>
+  <h3>문제 재정의</h3><p>25.6 kHz 진동 신호의 짧은 구간으로 잔여수명을 예측해야 했습니다. Test 구간이 전체 수명의 어느 위치인지 알려지지 않아, 모델 성능 자체보다 <b>수명 위치 추정</b>을 선행 문제로 정의했습니다.</p>
+  <h3>접근 방법</h3>
+  <ol class="steps"><li><b>베어링 단위 검증</b><br>Train을 길이 50의 sliding window로 재구성하고, Leave-One-Bearing-Out(LOBO) 4-fold로 검증했습니다.</li><li><b>변화율 기반 동역학 피처</b><br>개체차에 흔들리는 절대 진동 대신 초기 대비 비율·열화 속도·누적 손상을 설계하고, 상호정보량으로 65개 피처를 선정했습니다.</li><li><b>모델과 평가식 정렬</b><br>Causal TCN 4-block에 과대예측을 더 벌하는 비대칭 MSE와 5-seed 앙상블을 적용했습니다.</li><li><b>베어링별 동적 보정</b><br>수명 위치 유사도·진행 속도·신뢰도·위험 신호에 따라 보정 방향과 강도를 다르게 적용하는 3분기 정책을 구성했습니다.</li></ol>
+  <div class="accent"><b>Test별 수동 조정 없이 Train LOBO로 정책 선택</b><br><span class="small">제한된 데이터와 평가 환경에 맞춰 검증·피처·예측 구조를 함께 설계한 팀 프로젝트입니다.</span></div>
+  <p class="note">수상·순위 표기는 홈페이지와 동일하게 챌린지 전체 9위로 기재했습니다. 이 페이지의 접근 방법은 팀 프로젝트 수준의 설명입니다.</p>
+  <div class="footer"><span>동역학 피처 기반 동적 하이브리드 RUL 예측</span><span>08 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / PROJECTS</span><span>SPECIFICATION · AI-NATIVE DEVELOPMENT</span></div>
+  <p class="eyebrow">08 · PALCAR SERVICE SPECIFICATION</p><h2>코딩 에이전트가 읽고<br>구현할 수 있는 명세</h2>
+  <div class="meta"><span class="badge">참여 완료</span><span>2026.02 - 2026.03</span><span>palcar · 2인 공동 작성</span></div>
+  <p class="lead">AI-native 웹 서비스 개발을 위한<br>기능명세서·투두리스트 설계</p>
+  <h3>목적</h3><p>요구사항을 코딩 에이전트가 읽고 바로 구현할 수 있는 형태로 정리해, AI 에이전트 중심의 웹 서비스 개발 과정에 참여했습니다.</p>
+  <h3>제가 한 일</h3>
+  <ul><li><b>역할별 기능 분리:</b> 판매자·딜러·어드민 세 역할별로 화면 기능을 나눴습니다.</li><li><b>기능 단위 명세:</b> 기능마다 기능코드, 우선순위(P0~), 선행조건, 상태, 버전을 부여했습니다.</li><li><b>디자인과 명세 연결:</b> 각 기능을 Figma 프레임과 연결해 화면과 명세를 함께 참조하도록 구성했습니다.</li><li><b>구현 순서 정리:</b> 기능명세서를 투두리스트로 바꿔 작업 단위를 정리했습니다.</li></ul>
+  <div class="flow"><div><b>역할별 화면</b><small>판매자 · 딜러 · 어드민</small></div><div><b>기능명세</b><small>조건 · 우선순위 · 버전</small></div><div><b>구현 작업</b><small>Figma 연결 · 투두리스트</small></div></div>
+  <h3>명세를 구성한 정보</h3>
+  <table><thead><tr><th style="width:42mm">정보</th><th>역할</th></tr></thead><tbody>
+  <tr><td>기능코드</td><td>화면과 기능을 구분하는 식별 기준</td></tr>
+  <tr><td>우선순위·선행조건</td><td>먼저 구현할 작업과 의존 관계 정리</td></tr>
+  <tr><td>상태·버전</td><td>진행 상태와 명세 변경을 관리하는 기준</td></tr>
+  <tr><td>Figma 프레임</td><td>기능 설명과 화면 참조의 연결</td></tr>
+  <tr><td>투두리스트</td><td>구현 순서를 따라 실행할 수 있는 작업 단위</td></tr>
+  </tbody></table>
+  <div class="accent"><b>요구사항을 실행 가능한 작업 단위로 바꾸는 경험</b><br><span class="small">화면·기능·선행조건을 연결해 구현 순서가 드러나도록 정리했습니다.</span></div>
+  <p class="note">비공개 저장소의 프로젝트로 코드와 명세 원문은 수록하지 않았습니다. 표와 흐름도는 홈페이지에 공개된 설명을 정리한 것입니다.</p>
+  <div class="footer"><span>AI-native 웹 서비스 기능명세·투두리스트 설계</span><span>09 / 10</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span>WONKYUNG LEE / RESEARCH NOTES</span><span>CONTINUING RESEARCH</span></div>
+  <p class="eyebrow">09 · RESEARCH DIRECTION &amp; CONTACT</p><h2>모델의 판단을<br>언제 믿을 수 있는가</h2>
+  <p class="lead">추론의 정합성, 평가의 근거, 시각 모델의 실패 신호를 탐구합니다. 홈페이지 블로그에는 연구 구상과 예비 실험을 구분해 기록하고 있습니다.</p>
+  <h3>SAM2 초기 실패 탐지 · 예비 실험</h3>
+  <p class="small">2026.10.04 · 블로그 연구 기록</p>
+  <p>SAM2.1(hiera-large)을 RobustPVOS MVSeg-adv 20개 시퀀스에 적용했습니다. 평가한 GT 프레임 75개 중 10개(13.3%)에서 IoU가 0.5 미만이었고, 객체 단위 평가 165건에서 예측 IoU와 실제 IoU의 Spearman 상관계수는 0.85였습니다.</p>
+  <p>다만 객체 단위 실패 25건 중 14건(56%)에서는 높은 자기 신뢰도를 유지해, 자기 신뢰도만으로 실패를 조기에 탐지하기 어렵다는 점을 관찰했습니다.</p>
+  <p class="small">프레임 통계와 객체 단위 통계는 집계 단위가 다릅니다. 소규모 표본과 MPS 비결정성의 한계가 있는 예비 결과로, 완성된 실패 예측기의 성능을 뜻하지 않습니다.<br><a href="https://202401578-coder.github.io/blog/index.html#/post/2026-10-04-1">예비 실험 보고서 보기 ↗</a></p>
+  <div class="grid">
+    <div class="box"><p class="eyebrow">RESEARCH PROPOSAL</p><h3 style="margin-top:1mm">Think, Look, or Stop?</h3><p class="small">2026.08.12</p><p>VLM의 grounding 신호로 추가 추론·시각 관찰의 효용을 추정하는 적응형 test-time scaling 연구 구상입니다.</p><p class="small"><a href="https://202401578-coder.github.io/blog/index.html#/post/2026-08-12-1">연구 구상 보기 ↗</a></p></div>
+    <div class="box"><p class="eyebrow">RESEARCH PROPOSAL</p><h3 style="margin-top:1mm">Can We Know Before It Fails?</h3><p class="small">2026.08.11</p><p>시각 열화 환경에서 temporal prediction dynamics로 비디오 모델의 실패를 GT 없이 조기 경고할 수 있는지 탐구합니다.</p><p class="small"><a href="https://202401578-coder.github.io/blog/index.html#/post/2026-08-11-1">연구 구상 보기 ↗</a></p></div>
+  </div>
+  <h3>Contact</h3>
+  <p><a href="mailto:202401578@hufs.ac.kr">202401578@hufs.ac.kr</a><br><a href="https://202401578-coder.github.io/">202401578-coder.github.io</a><br><a href="https://github.com/202401578-coder">github.com/202401578-coder</a></p>
+  <p class="small">수록 기준: 홈페이지 소개·프로젝트 상세·경력·발표·블로그 공개 내용.<br>정적 PDF이므로 상태는 2026.11.30 기준이며, 최신 내용과 영상은 연결된 홈페이지에서 확인할 수 있습니다.</p>
+  <div class="footer"><span>이원경 · AI Research Portfolio · 2026.11.30</span><span>10 / 10</span></div>
+</section>
+</body>
+</html>
