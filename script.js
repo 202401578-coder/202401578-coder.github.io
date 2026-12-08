@@ -23,7 +23,90 @@ document.addEventListener("DOMContentLoaded", () => {
   initModals();
   initCanvas();
   initBlogTeaser();
+  initFinalProjectGuide();
 });
+
+/* ---------- 기말 제출 프로젝트 첫 방문 안내 ---------- */
+function initFinalProjectGuide() {
+  const dialog = $("#final-project-guide");
+  const coach = $("#guide-coach");
+  const card = $("#p-exampaper");
+  const link = $('a[href="https://exam-paper.com"]', card);
+  if (!dialog || !coach || !card || !link) return;
+  const seenKey = "wk-final-project-guide-v1";
+  const openers = $$("[data-guide-open]");
+  let step = 0;
+  let highlighted = null;
+  let opener = openers[0];
+  const positionTarget = () => {
+    if (coach.hidden || !highlighted) return;
+    const rect = highlighted.getBoundingClientRect();
+    const availableHeight = Math.max(80, coach.getBoundingClientRect().top - 130);
+    const offset = step === 0 ? 110 : 110 + Math.max(0, (availableHeight - rect.height) / 2);
+    window.scrollTo({ top: window.scrollY + rect.top - offset, behavior: "instant" });
+  };
+  const remember = () => { try { sessionStorage.setItem(seenKey, "seen"); } catch (_) {} };
+  const clearHighlight = () => {
+    if (highlighted) highlighted.classList.remove("guide-highlight");
+    highlighted = null;
+  };
+  const stop = (restoreFocus = true) => {
+    coach.hidden = true;
+    clearHighlight();
+    if (restoreFocus && opener) opener.focus({ preventScroll: true });
+  };
+  const showStep = () => {
+    clearHighlight();
+    const first = step === 0;
+    highlighted = first ? card : link;
+    highlighted.classList.add("guide-highlight");
+    // 타임라인과 같은 기존 이동 흐름으로 프로젝트 필터를 해제한다.
+    $('.tab[data-filter="dev"]').click();
+    card.classList.add("in");
+    $("#guide-progress").textContent = `${step + 1} / 2 · 위치 안내`;
+    $("#guide-coach-title").textContent = first ? "여기가 기말 제출 프로젝트입니다" : "이 버튼으로 실제 서비스를 열 수 있습니다";
+    $("#guide-coach-description").textContent = first
+      ? "강조된 Exam Paper 카드에서 제작 배경과 주요 기능을 확인하실 수 있습니다. 다음을 누르면 서비스 링크를 짚어드립니다."
+      : "강조된 ‘exam-paper.com · 서비스 바로가기’를 누르면 새 창에서 서비스가 열립니다. 안내를 마친 뒤에도 이 버튼을 이용하실 수 있습니다.";
+    $("#guide-back").hidden = first;
+    $("#guide-next").textContent = first ? "다음 →" : "안내 마치기";
+    coach.hidden = false;
+    $("#guide-next").focus({ preventScroll: true });
+    requestAnimationFrame(positionTarget);
+  };
+  const open = (button) => {
+    stop(false);
+    opener = button || openers[0];
+    dialog.showModal();
+    root.classList.add("modal-open");
+  };
+  openers.forEach((button) => button.addEventListener("click", () => open(button)));
+  $$("[data-guide-dismiss]", dialog).forEach((button) => button.addEventListener("click", () => dialog.close()));
+  dialog.addEventListener("close", () => {
+    root.classList.remove("modal-open");
+    remember();
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  $("#guide-start").addEventListener("click", () => {
+    dialog.close();
+    // 닫기 이벤트의 포커스 복원 후 위치 안내로 이동한다.
+    requestAnimationFrame(() => { step = 0; showStep(); });
+  });
+  $("#guide-next").addEventListener("click", () => {
+    if (step === 1) stop();
+    else { step = 1; showStep(); }
+  });
+  $("#guide-back").addEventListener("click", () => { step = 0; showStep(); });
+  $("#guide-stop").addEventListener("click", () => stop());
+  link.addEventListener("click", () => stop(false));
+  window.addEventListener("resize", () => requestAnimationFrame(positionTarget));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !coach.hidden) stop();
+  });
+  let seen = false;
+  try { seen = sessionStorage.getItem(seenKey) === "seen"; } catch (_) {}
+  if (!seen) open();
+}
 
 /* ---------- 블로그 최신 글 미리보기 (data/posts.js) ---------- */
 function initBlogTeaser() {
