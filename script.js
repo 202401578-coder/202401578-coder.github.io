@@ -26,14 +26,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initFinalProjectGuide();
 });
 
-/* ---------- 기말 제출 프로젝트 첫 방문 안내 ---------- */
+/* ---------- 기말 제출 프로젝트 안내 ---------- */
 function initFinalProjectGuide() {
   const dialog = $("#final-project-guide");
   const coach = $("#guide-coach");
   const card = $("#p-exampaper");
   const link = $('a[href="https://exam-paper.com"]', card);
   if (!dialog || !coach || !card || !link) return;
-  const seenKey = "wk-final-project-guide-v1";
   const openers = $$("[data-guide-open]");
   let step = 0;
   let highlighted = null;
@@ -45,7 +44,6 @@ function initFinalProjectGuide() {
     const offset = step === 0 ? 110 : 110 + Math.max(0, (availableHeight - rect.height) / 2);
     window.scrollTo({ top: window.scrollY + rect.top - offset, behavior: "instant" });
   };
-  const remember = () => { try { sessionStorage.setItem(seenKey, "seen"); } catch (_) {} };
   const clearHighlight = () => {
     if (highlighted) highlighted.classList.remove("guide-highlight");
     highlighted = null;
@@ -84,7 +82,6 @@ function initFinalProjectGuide() {
   $$("[data-guide-dismiss]", dialog).forEach((button) => button.addEventListener("click", () => dialog.close()));
   dialog.addEventListener("close", () => {
     root.classList.remove("modal-open");
-    remember();
     if (opener) opener.focus({ preventScroll: true });
   });
   $("#guide-start").addEventListener("click", () => {
@@ -103,9 +100,6 @@ function initFinalProjectGuide() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !coach.hidden) stop();
   });
-  let seen = false;
-  try { seen = sessionStorage.getItem(seenKey) === "seen"; } catch (_) {}
-  if (!seen) open();
 }
 
 /* ---------- 블로그 최신 글 미리보기 (data/posts.js) ---------- */

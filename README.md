@@ -35,6 +35,7 @@
 | `assets/` | 프로젝트 이미지·데모 영상, 블로그 그림(`assets/blog/`) |
 | `blog/` | 블로그 페이지 |
 | `data/posts.js` | 블로그 글 데이터 (자동 생성, 직접 고치지 않음) |
+| `data/conference-posts.js` | 원본 파일을 첨부한 학술대회 발표 글 |
 | `scripts/build-blog.mjs` | Google Docs 문서를 블로그 글로 바꾸는 스크립트 |
 | `.github/workflows/blog-sync.yml` | 블로그를 자동으로 갱신하는 GitHub Actions |
 
@@ -48,7 +49,7 @@
 - 새 프로젝트가 생기면 폴더를 하나 추가하고, 그 폴더만 Claude Code에 보여 줘서 `index.html`의 프로젝트 카드·상세 창·타임라인을 업데이트합니다. 공개해도 되는 이미지·영상만 골라 `assets/`에 넣습니다.
 - 진행 중인 프로젝트는 상태 배지에 시작일·종료일(`data-start`, `data-end`)을 적어 두면, 방문한 날짜에 따라 예정 → 진행 중 → 완료로 자동으로 바뀝니다.
 - 타임라인은 2026년 1월부터 12월까지 표시합니다. ETRI 과제의 상세 설명도 같은 일정으로 갱신하며, 페이지를 열어 둔 경우에도 1분마다, 탭으로 돌아올 때 날짜를 다시 확인합니다.
-- 기말 제출작 Exam Paper는 첫 방문 안내 팝업과 2단계 위치 안내로 찾을 수 있습니다. 안내는 탭별로 한 번 표시되며, 소개 영역의 ‘기말 프로젝트 안내’ 버튼으로 다시 열 수 있습니다. 안내 내용은 `index.html`, 이동·표시 동작은 `script.js`의 `initFinalProjectGuide()`에서 관리합니다.
+- 소개 영역의 ‘기말 프로젝트 안내’ 버튼을 누르면 기말 제출작 Exam Paper의 위치를 확인할 수 있습니다. 안내 내용은 `index.html`, 이동·표시 동작은 `script.js`의 `initFinalProjectGuide()`에서 관리합니다.
 
 ### 자주 고칠 부분 ② 블로그 글 쓰기 (Google Docs + GitHub Actions)
 
